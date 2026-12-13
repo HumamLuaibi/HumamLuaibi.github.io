@@ -30,6 +30,9 @@
   nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
   .logo{font-weight:700;letter-spacing:-.02em}
   .logo span{color:var(--accent)}
+  .logo.mono{font-family:"JetBrains Mono",monospace;font-weight:700;letter-spacing:0;font-size:16px}
+  .logo .role{color:#5b9cff;margin-left:4px}
+  @media(max-width:520px){.logo .role{display:none}}
   .links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
   .links a:hover{color:var(--text)}
   .menu-btn{display:none;background:none;border:0;color:var(--text);font-size:22px;cursor:pointer}
@@ -142,7 +145,7 @@
 <!-- ========== NAV ========== -->
 <nav id="nav">
   <div class="wrap">
-    <a href="#" class="logo">Humam Luaibi</a>
+    <a href="#" class="logo mono">Humam Luaibi <span class="role">Automation Engineer</span></a>
     <button class="menu-btn" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
     <div class="links">
       <a href="#about">About</a>
