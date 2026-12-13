@@ -77,6 +77,14 @@
   .chip{font-size:12px;padding:4px 10px;border-radius:6px;background:#1c1c1c;border:1px solid var(--line);color:#bbb}
   .card-link{margin-top:16px;font-size:14px;color:var(--accent)}
 
+  /* AWARD */
+  .award{display:flex;gap:28px;align-items:flex-start;background:linear-gradient(135deg,rgba(124,156,255,.08),rgba(167,139,250,.06));border:1px solid #2a2f45;border-radius:20px;padding:36px}
+  .award-icon{flex:none;width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px;background:#151a2c;border:1px solid #2a2f45}
+  .award h3{font-size:22px;letter-spacing:-.02em;margin:8px 0 4px}
+  .award .where{color:var(--accent);font-size:15px;margin-bottom:10px}
+  .award p{color:var(--muted);max-width:720px}
+  @media(max-width:600px){.award{flex-direction:column;padding:24px}}
+
   /* FEATURE PROJECT */
   .feature{display:grid;grid-template-columns:1fr 1.2fr;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.3s}
   .feature:hover{border-color:#333}
@@ -133,6 +141,7 @@
     <div class="links">
       <a href="#about">About</a>
       <a href="#education">Education</a>
+      <a href="#awards">Awards</a>
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
@@ -145,7 +154,7 @@
 <header class="hero">
   <div class="glow a"></div><div class="glow b"></div><div class="grid-bg"></div>
   <div class="wrap hero-inner">
-    <div class="tag"><span class="dot"></span> Bologna, Italy</div>
+    <div class="tag"><span class="dot"></span> Italian Government Scholar (MAECI) · Bologna, Italy</div>
     <h1>Hi, I'm <span class="grad">Humam Younus Luaibi</span>.</h1>
     <p class="sub">MSc student in Automation Engineering at the University of Bologna, with a background in electromechanical engineering, robotics and data analysis.</p>
     <div class="btns">
@@ -163,14 +172,14 @@
     <h2>About me</h2>
     <div class="about">
       <div>
-        <p>I'm an <strong>electromechanical engineer</strong> from Baghdad, currently pursuing a <strong>Master's degree in Automation Engineering</strong> at Alma Mater Studiorum – Università di Bologna.</p>
+        <p>I'm an <strong>electromechanical engineer</strong> from Baghdad, currently pursuing a <strong>Master's degree in Automation Engineering</strong> at Alma Mater Studiorum – Università di Bologna as a recipient of the <strong>Italian Government Scholarship (MAECI)</strong>.</p>
         <p>I graduated <strong>2nd in my department</strong> at the University of Technology – Iraq, where my graduation project was the design and fabrication of an in-pipe inspection robot. I also have hands-on training in data analysis. I'm interested in automation, robotics, control systems and building reliable engineering solutions.</p>
       </div>
       <div class="stats">
         <div class="stat"><b>MSc</b><span>Automation Eng. · Bologna</span></div>
         <div class="stat"><b>2nd</b><span>Rank in department (BSc)</span></div>
         <div class="stat"><b>82.75</b><span>Bachelor's grade</span></div>
-        <div class="stat"><b>1</b><span>Robot designed &amp; built</span></div>
+        <div class="stat"><b>MAECI</b><span>Italian Gov. Scholarship</span></div>
       </div>
     </div>
   </section>
@@ -202,9 +211,24 @@
   </section>
 
 
+  <!-- ========== AWARDS ========== -->
+  <section id="awards" class="reveal">
+    <div class="label mono">03 — HONORS &amp; AWARDS</div>
+    <h2>Honors &amp; awards</h2>
+    <div class="award">
+      <div class="award-icon">🏆</div>
+      <div>
+        <div class="mono" style="font-size:13px;color:var(--accent)">Sep 2025 · Renewed for 2025/26 and 2026/27</div>
+        <h3>Italian Government Scholarship (MAECI)</h3>
+        <div class="where">Ministry of Foreign Affairs and International Cooperation — Italy</div>
+        <p>Awarded on academic merit to pursue a Master's degree in Automation Engineering at the University of Bologna, and successfully renewed for two consecutive academic years.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ========== PROJECTS ========== -->
   <section id="projects" class="reveal">
-    <div class="label mono">03 — PROJECTS</div>
+    <div class="label mono">04 — PROJECTS</div>
     <h2>Projects</h2>
     <div class="feature">
       <div class="feature-art">
@@ -234,7 +258,7 @@
 
   <!-- ========== EXPERIENCE ========== -->
   <section id="experience" class="reveal">
-    <div class="label mono">04 — EXPERIENCE</div>
+    <div class="label mono">05 — EXPERIENCE</div>
     <h2>Experience</h2>
     <div class="timeline">
       <div class="item">
@@ -254,7 +278,7 @@
 
   <!-- ========== SKILLS ========== -->
   <section id="skills" class="reveal">
-    <div class="label mono">05 — SKILLS &amp; CERTIFICATES</div>
+    <div class="label mono">06 — SKILLS &amp; CERTIFICATES</div>
     <h2>Skills &amp; certificates</h2>
     <div class="skills">
       <div class="skill-box"><h4>Robotics &amp; Electronics</h4><div class="chips"><span class="chip">Arduino</span><span class="chip">Mecanum Drive</span><span class="chip">3D Printing</span><span class="chip">Fritzing</span></div></div>
@@ -267,7 +291,7 @@
   <!-- ========== CONTACT ========== -->
   <section id="contact" class="reveal">
     <div class="contact">
-      <div class="label mono">06 — CONTACT</div>
+      <div class="label mono">07 — CONTACT</div>
       <h2 style="margin-bottom:16px">Let's connect</h2>
       <p>Open to internships, thesis collaborations and opportunities in automation and control engineering.</p>
       <a href="mailto:humam.luaibi@gmail.com" class="btn primary">humam.luaibi@gmail.com</a>
