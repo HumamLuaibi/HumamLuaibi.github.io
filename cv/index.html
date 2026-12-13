@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#0f141a">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV – Humam Luaibi</title>
+<meta name="description" content="CV of Humam Younus Luaibi, MSc student in Automation Engineering at the University of Bologna.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232dd4bf%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2322d3ee%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230f141a%22/%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2262%22%20height%3D%2262%22%20rx%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%2326313d%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20text-anchor%3D%22middle%22%20font-family%3D%22Montserrat%2CSegoe%20UI%2CHelvetica%2CArial%2Csans-serif%22%20font-size%3D%2229%22%20font-weight%3D%22800%22%20letter-spacing%3D%22-1%22%20fill%3D%22url%28%23g%29%22%3EHL%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#ffffff; --soft:#f6f7f8; --card:#ffffff; --line:#e6e8eb;
+    --text:#16202a; --muted:#5b6672; --accent:#0f766e; --accent-soft:#e3f3ef;
+    --dark:#2b3440; --shadow:0 6px 24px rgba(22,32,42,.08);
+  }
+  [data-theme="dark"]{
+    --bg:#0f141a; --soft:#151c24; --card:#17202a; --line:#26313d;
+    --text:#e9eef3; --muted:#9aa7b4; --accent:#2dd4bf; --accent-soft:#123632;
+    --dark:#e9eef3; --shadow:0 6px 24px rgba(0,0,0,.35);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:Montserrat,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* ---------- floating pill nav ---------- */
+  .nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1040px,calc(100% - 24px));
+       display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px 9px 18px;border-radius:16px;
+       background:rgba(255,255,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.6)}
+  [data-theme="dark"] .nav{background:rgba(23,32,42,.75);border-color:rgba(255,255,255,.06)}
+  .brand{font-weight:700;font-size:15px;white-space:nowrap}
+  .brand span{color:var(--accent);font-weight:600}
+  .nav ul{display:flex;list-style:none;gap:4px;align-items:center}
+  .nav ul a{font-weight:600;font-size:14px;padding:7px 11px;border-radius:9px;transition:.2s}
+  .nav ul a:hover{background:var(--soft)}
+  .pill{background:var(--dark);color:var(--bg)!important;padding:8px 14px!important;border-radius:10px}
+  .pill:hover{opacity:.85;background:var(--dark)!important}
+  .theme{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px}
+  .burger{display:none;background:none;border:0;font-size:22px;color:var(--text);cursor:pointer}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;justify-content:center;text-align:center;overflow:hidden;padding:0 24px 110px}
+  .hero .bg{position:absolute;inset:0;background-size:cover;background-position:50% 82%}
+  .hero.photo .bg{background-image:url(assets/humam-talk.jpg)}
+  .hero.photo .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,22,.15) 0%,rgba(10,16,22,.25) 45%,rgba(10,16,22,.78) 100%)}
+  .hero.photo{color:#fff}
+  .hero.plain{align-items:center;padding:0 24px;background:radial-gradient(1000px 520px at 50% 0%,var(--accent-soft),transparent 70%),var(--bg)}
+  .hero.plain .bg{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.55;
+       -webkit-mask-image:radial-gradient(ellipse at center,#000 25%,transparent 72%);mask-image:radial-gradient(ellipse at center,#000 25%,transparent 72%)}
+  .hero-inner{position:relative;max-width:860px}
+  .hero h1{font-size:clamp(36px,5.6vw,64px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+  .hero.photo h1{text-shadow:0 2px 18px rgba(0,0,0,.35)}
+  .typer{font-size:clamp(22px,2.8vw,32px);font-weight:500;margin:14px 0 14px;min-height:1.4em}
+  .typer b{color:var(--accent);font-weight:700}
+  .hero.photo .typer b{color:#5eead4}
+  .caret{display:inline-block;width:2px;height:1em;background:currentColor;vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .hero p.lead{font-size:clamp(15px,1.5vw,18px);max-width:680px;margin:0 auto 30px;opacity:.92}
+  .hero.plain p.lead{color:var(--muted);opacity:1}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;padding:12px 20px;border-radius:12px;transition:.2s;border:1px solid transparent}
+  .hero.photo .btn{background:rgba(30,38,48,.55);color:#fff;border-color:rgba(255,255,255,.18);backdrop-filter:blur(8px)}
+  .hero.photo .btn:hover{background:rgba(30,38,48,.8)}
+  .hero.plain .btn{background:var(--card);border-color:var(--line);box-shadow:var(--shadow)}
+  .hero.plain .btn.main{background:var(--dark);color:var(--bg);border-color:var(--dark)}
+  .btn:hover{transform:translateY(-2px)}
+  .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.15em;opacity:.7}
+
+  /* ---------- sections ---------- */
+  section.block{padding:96px 0}
+  section.alt{background:var(--soft)}
+  .head{text-align:center;max-width:760px;margin:0 auto 44px}
+  .head h2{font-size:clamp(28px,3.4vw,40px);font-weight:700;letter-spacing:-.01em}
+  .head .sub{color:var(--accent);font-weight:600;margin-top:6px}
+  .head p{color:var(--muted);margin-top:12px}
+
+  /* featured card (like the NVIDIA block) */
+  .featured{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+  .featured .media{min-height:420px;background-size:cover;background-position:center}
+  .featured .body{padding:34px}
+  .badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:6px 12px;border-radius:999px}
+  .featured h3{font-size:24px;margin:14px 0 10px}
+  .featured p{color:var(--muted);margin-bottom:14px}
+  .featured ul{color:var(--muted);font-size:14.5px;padding-left:18px;margin-bottom:22px}
+  .featured li{margin-bottom:6px}
+  .dark-btn{display:inline-flex;align-items:center;gap:8px;background:var(--dark);color:var(--bg);font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px;transition:.2s}
+  .dark-btn:hover{opacity:.85}
+
+  /* card grid */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(22,32,42,.04);transition:.25s}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .card .top{height:190px;position:relative;background:var(--soft);display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .card .top img{width:100%;height:100%;object-fit:cover}
+  .card .top.contain img{object-fit:contain;background:#fff;padding:10px}
+  .card .tag{position:absolute;top:12px;left:12px;font-size:11px;font-weight:700;color:#fff;background:rgba(22,32,42,.75);padding:4px 10px;border-radius:999px}
+  .card .body{padding:20px;display:flex;flex-direction:column;flex:1}
+  .card h3{font-size:17px;line-height:1.35;margin-bottom:6px}
+  .card .meta{font-size:13px;font-weight:600;color:var(--accent);margin-bottom:8px}
+  .card p{color:var(--muted);font-size:14px;flex:1}
+  .card .dark-btn{align-self:flex-start;margin-top:18px}
+  .mono-tile{font-weight:800;font-size:34px;letter-spacing:.02em;color:var(--accent)}
+  .mono-tile small{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--muted);text-align:center;margin-top:2px}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .skill{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 16px;text-align:center;transition:.25s}
+  .skill:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .skill .ic{width:46px;height:46px;margin:0 auto 12px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+  .skill h4{font-size:15px;margin-bottom:4px}
+  .skill p{font-size:13px;color:var(--muted)}
+
+  /* contact */
+  .contact{text-align:center;max-width:640px;margin:0 auto}
+  .contact h2{font-size:34px;font-weight:600}
+  .contact h3{font-size:19px;margin:12px 0}
+  .contact p{color:var(--muted)}
+  .mail{display:inline-block;margin:22px 0;font-weight:700;font-size:18px;border-bottom:2px solid var(--text)}
+  .socials{display:flex;gap:14px;justify-content:center}
+  .socials a{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;background:var(--card);transition:.2s}
+  .socials a:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;padding:34px 0 40px}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+  .reveal.show{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    .featured{grid-template-columns:1fr}.featured .media{min-height:300px}
+    .grid3{grid-template-columns:1fr 1fr}.skills{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:760px){
+    .nav ul{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;background:var(--card);border-radius:14px;padding:10px;box-shadow:var(--shadow)}
+    .nav ul.open{display:flex}.burger{display:block}
+    .grid3{grid-template-columns:1fr}.brand span{display:none}
+  }
+
+  .cv-wrap{padding:120px 24px 60px;max-width:1080px;margin:0 auto}
+  .cv-wrap h1{text-align:center;font-size:clamp(34px,4.5vw,52px);font-weight:700;margin-bottom:10px}
+  .cv-actions{display:flex;gap:10px;justify-content:center;margin-bottom:26px;flex-wrap:wrap}
+  .cv-actions .ghost{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+  .viewer{border-radius:18px;overflow:hidden;background:#3c3f44;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .viewer iframe{display:block;width:100%;height:82vh;border:0;background:#525659}
+  .mobile-note{display:none;text-align:center;color:var(--muted);font-size:14px;margin-top:14px}
+  @media(max-width:760px){.viewer iframe{height:70vh}.mobile-note{display:block}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="../" class="brand">Humam Luaibi</a>
+  <ul id="menu">
+    <li><a href="../#home">Home</a></li>
+    <li><a href="../#project">Project</a></li>
+    <li><a href="../#education">Education</a></li>
+    <li><a href="../#experience">Experience</a></li>
+    <li><a href="../#skills">Skills</a></li>
+    <li><a href="../#contact">Contact</a></li>
+    <li><a href="./" class="pill">CV</a></li>
+  </ul>
+  <div style="display:flex;gap:8px;align-items:center">
+    <button class="theme" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
+    <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<main class="cv-wrap">
+  <h1>Resume</h1>
+  <div class="cv-actions">
+    <a class="dark-btn" href="Humam_Luaibi_CV.pdf" download>Download PDF ↓</a>
+    <a class="ghost" href="Humam_Luaibi_CV.pdf" target="_blank" rel="noopener">Open in new tab ↗</a>
+  </div>
+  <div class="viewer">
+    <iframe src="Humam_Luaibi_CV.pdf#view=FitH" title="Humam Luaibi CV"></iframe>
+  </div>
+  <p class="mobile-note">If the CV doesn't show on your phone, use “Open in new tab”.</p>
+</main>
+
+<footer>© <span id="y"></span> Humam Younus Luaibi</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  const root = document.documentElement, btn = document.getElementById('themeBtn');
+  try { const t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; } catch(e) {}
+  const sync = () => btn.textContent = root.dataset.theme === 'dark' ? '☀️' : '🌙';
+  sync();
+  btn.onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; sync(); try { localStorage.setItem('theme', root.dataset.theme); } catch(e) {} };
+</script>
+</body>
+</html>
