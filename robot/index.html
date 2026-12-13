@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0a0a">
+<title>3H Robot — In-Pipe Inspection Robot · Humam Younus Luaibi</title>
+<meta name="description" content="Bachelor's graduation project: design and fabrication of an omnidirectional in-pipe inspection robot with mecanum wheels, Arduino control and 3D-printed parts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0a0a0a;--bg2:#111;--card:#141414;--line:#222;--text:#ededed;--muted:#8a8a8a;--accent:#7c9cff;--accent2:#a78bfa}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  .mono{font-family:"JetBrains Mono",monospace}
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(12px);background:rgba(10,10,10,.75);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+  .logo{font-weight:700;letter-spacing:-.02em}.logo span{color:var(--accent)}
+  .back{font-size:14px;color:var(--muted)}.back:hover{color:var(--text)}
+
+  header{padding:130px 0 60px;position:relative;overflow:hidden}
+  .glow{position:absolute;width:560px;height:560px;border-radius:50%;filter:blur(120px);opacity:.16;pointer-events:none;background:var(--accent);top:-180px;right:-160px}
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;position:relative}
+  .kicker{font-size:13px;color:var(--accent);letter-spacing:.05em;margin-bottom:14px}
+  h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.035em;line-height:1.08}
+  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);font-size:18px;margin:20px 0 28px;max-width:560px}
+  .meta{display:grid;grid-template-columns:repeat(3,auto);gap:10px 32px;justify-content:start;font-size:14px}
+  .meta span{display:block;color:var(--muted);font-size:12px}
+  .hero-img{border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5}
+  .hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+
+  section{padding:80px 0}
+  .label{font-size:13px;color:var(--accent);margin-bottom:10px;letter-spacing:.05em}
+  h2{font-size:clamp(26px,3.5vw,38px);letter-spacing:-.03em;margin-bottom:28px}
+  p.body{color:var(--muted);font-size:17px;max-width:760px;margin-bottom:16px}
+  p.body strong{color:var(--text);font-weight:500}
+
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:36px}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .feat .ic{font-size:22px;margin-bottom:10px}
+  .feat h4{font-size:16px;margin-bottom:6px}
+  .feat p{color:var(--muted);font-size:14px}
+
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .gallery figure{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:zoom-in;transition:.25s}
+  .gallery figure:hover{border-color:#3a3a3a;transform:translateY(-3px)}
+  .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+  .gallery.cad img{object-fit:contain;background:#f1f3f7}
+  .gallery figcaption{padding:12px 14px;font-size:13px;color:var(--muted)}
+
+  .wiring{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .wiring figure{background:#fff;border-radius:14px;overflow:hidden;cursor:zoom-in;border:1px solid var(--line)}
+  .wiring img{width:100%;display:block}
+  .wiring figcaption{background:var(--card);color:var(--muted);font-size:13px;padding:12px 14px}
+
+  .tables{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:24px;align-items:start}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
+  caption{caption-side:top;text-align:left;font-weight:600;padding:0 0 10px;font-size:15px}
+  th,td{padding:9px 14px;text-align:left;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.04em;background:#181818}
+  td.pin{font-family:"JetBrains Mono",monospace;color:var(--accent)}
+  tr.grp td{background:#161a26;color:var(--text);font-weight:500;font-size:13px}
+
+  .files{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .file{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;transition:.2s}
+  .file:hover{border-color:#3a3a3a}
+  .file .ext{font-family:"JetBrains Mono",monospace;font-size:11px;padding:4px 8px;border-radius:6px;background:#1c2236;color:var(--accent);flex:none}
+  .file b{display:block;font-size:14px;font-weight:500}
+  .file small{color:var(--muted);font-size:12px}
+  h3.sub{font-size:16px;margin:32px 0 14px;color:var(--text)}
+
+  .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:100;padding:24px;cursor:zoom-out}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:100%;max-height:100%;border-radius:8px}
+  footer{padding:40px 0;text-align:center;color:#555;font-size:13px;border-top:1px solid var(--line)}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.reveal.show{opacity:1;transform:none}
+
+  @media(max-width:860px){.hero,.tables,.wiring{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}.hero-img{aspect-ratio:4/3}}
+  @media(max-width:520px){.gallery{grid-template-columns:1fr}.meta{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a href="../" class="logo">Humam<span>.</span></a>
+  <a href="../#projects" class="back">← Back to portfolio</a>
+</div></nav>
+
+<header><div class="glow"></div>
+  <div class="wrap hero">
+    <div>
+      <div class="kicker mono">BACHELOR'S GRADUATION PROJECT · 2023</div>
+      <h1><span class="grad">3H Robot</span><br>In-Pipe Inspection Robot</h1>
+      <p class="lead">Design and fabrication of an omnidirectional robot that travels inside pipes to inspect them and catch problems such as corrosion and internal holes early, before they lead to pipe failure.</p>
+      <div class="meta">
+        <div><span>University</span>University of Technology – Iraq</div>
+        <div><span>Department</span>Electromechanical Eng.</div>
+        <div><span>Team</span>3 students</div>
+      </div>
+    </div>
+    <div class="hero-img"><img src="img/in-pipe.jpg" alt="The 3H Robot inside a test pipe with its camera and LED lights on"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="reveal">
+    <div class="label mono">01 — OVERVIEW</div>
+    <h2>How it works</h2>
+    <p class="body">The robot carries a <strong>pan-tilt camera</strong> on top and two <strong>LED light bars</strong> on the front, so the operator can see inside the pipe. It is driven by <strong>four mecanum wheels</strong>, which let it move in any direction without turning — useful in the tight space of a pipe.</p>
+    <p class="body">An <strong>Arduino Mega</strong> on the robot controls four DC motors through two <strong>L298N motor drivers</strong> and reads four <strong>HC-SR04 ultrasonic sensors</strong> (front, back, left, right). The operator drives it with an <strong>analog joystick</strong>, and an <strong>Arduino Uno</strong> in the control unit shows the four distances live on a <strong>16×2 I2C LCD</strong>. The whole body was designed in SOLIDWORKS and <strong>3D-printed</strong>.</p>
+    <div class="features">
+      <div class="feat"><div class="ic">🛞</div><h4>Omnidirectional drive</h4><p>Four mecanum wheels, each with its own DC motor, controlled by two L298N drivers.</p></div>
+      <div class="feat"><div class="ic">📡</div><h4>Distance sensing</h4><p>Four ultrasonic sensors measure the distance to the pipe wall on every side.</p></div>
+      <div class="feat"><div class="ic">🎥</div><h4>Visual inspection</h4><p>Pan-tilt camera and LED lighting to see corrosion and defects inside the pipe.</p></div>
+      <div class="feat"><div class="ic">🖨️</div><h4>3D-printed body</h4><p>Chassis, covers and mounts designed in SOLIDWORKS and printed in PLA.</p></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="label mono">02 — THE ROBOT</div>
+    <h2>Build photos</h2>
+    <div class="gallery">
+      <figure><img src="img/front.jpg" alt="Front view with camera" loading="lazy"><figcaption>Front panel with ultrasonic sensor openings and engraved project name</figcaption></figure>
+      <figure><img src="img/side.jpg" alt="Side view" loading="lazy"><figcaption>Side view — cut-outs for the mecanum wheel motors</figcaption></figure>
+      <figure><img src="img/top-camera.jpg" alt="Top view with camera" loading="lazy"><figcaption>Top cover with the pan-tilt camera</figcaption></figure>
+      <figure><img src="img/chassis.jpg" alt="3D-printed chassis" loading="lazy"><figcaption>3D-printed chassis with motor mounts</figcaption></figure>
+      <figure><img src="img/inside.jpg" alt="Inside the chassis" loading="lazy"><figcaption>Inside the chassis — space for the electronics</figcaption></figure>
+      <figure><img src="img/in-pipe.jpg" alt="Robot in pipe" loading="lazy"><figcaption>Testing inside a pipe</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="label mono">03 — MECHANICAL DESIGN</div>
+    <h2>SOLIDWORKS design</h2>
+    <p class="body">Every part was modelled in SOLIDWORKS, including a custom mecanum wheel. The wheel hub shaft was also checked with a static stress analysis in SOLIDWORKS Simulation.</p>
+    <div class="gallery cad" style="margin-top:24px">
+      <figure><img src="img/cad-mecanum-wheel.jpg" alt="Mecanum wheel assembly" loading="lazy"><figcaption>Mecanum wheel assembly</figcaption></figure>
+      <figure><img src="img/cad-wheel-plate.jpg" alt="Wheel side plate" loading="lazy"><figcaption>Wheel side plate with angled roller brackets</figcaption></figure>
+      <figure><img src="img/cad-roller.jpg" alt="Roller" loading="lazy"><figcaption>Wheel roller</figcaption></figure>
+      <figure><img src="img/cad-hub.jpg" alt="Wheel hub" loading="lazy"><figcaption>Wheel hub</figcaption></figure>
+      <figure><img src="img/cad-front-plate.jpg" alt="Front plate" loading="lazy"><figcaption>Front plate with engraved text</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="label mono">04 — ELECTRONICS</div>
+    <h2>Wiring &amp; pin map</h2>
+    <div class="wiring">
+      <figure><img src="img/wiring-robot.jpg" alt="Robot wiring diagram"><figcaption>Robot: Arduino Mega, 2× L298N, 4 DC motors, ultrasonic sensors, 12V→9V / 12V→5V converters</figcaption></figure>
+      <figure><img src="img/wiring-controller.jpg" alt="Controller wiring diagram"><figcaption>Control unit: Arduino Uno, joystick and 16×2 I2C LCD, powered from 12V DC</figcaption></figure>
+    </div>
+    <div class="tables">
+      <table>
+        <caption>Arduino Mega (robot)</caption>
+        <tr><th>Pin</th><th>Connected to</th></tr>
+        <tr class="grp"><td colspan="2">Ultrasonic sensors HC-SR04</td></tr>
+        <tr><td class="pin">22 / 23</td><td>Front — Trig / Echo</td></tr>
+        <tr><td class="pin">24 / 25</td><td>Back — Trig / Echo</td></tr>
+        <tr><td class="pin">26 / 27</td><td>Left — Trig / Echo</td></tr>
+        <tr><td class="pin">28 / 29</td><td>Right — Trig / Echo</td></tr>
+        <tr class="grp"><td colspan="2">L298N motor driver (left)</td></tr>
+        <tr><td class="pin">6, 14, 15</td><td>enA, in1, in2</td></tr>
+        <tr><td class="pin">7, 16, 17</td><td>enB, in3, in4</td></tr>
+        <tr class="grp"><td colspan="2">L298N motor driver (right)</td></tr>
+        <tr><td class="pin">8, 18, 19</td><td>enA, in1, in2</td></tr>
+        <tr><td class="pin">9, 20, 21</td><td>enB, in3, in4</td></tr>
+        <tr class="grp"><td colspan="2">Other</td></tr>
+        <tr><td class="pin">A4 / A5</td><td>Joystick X / Y axis</td></tr>
+        <tr><td class="pin">10 / 11</td><td>Serial link to Arduino Uno</td></tr>
+      </table>
+      <table>
+        <caption>Arduino Uno (control unit)</caption>
+        <tr><th>Pin</th><th>Connected to</th></tr>
+        <tr class="grp"><td colspan="2">16×2 LCD (I2C)</td></tr>
+        <tr><td class="pin">A4</td><td>SDA</td></tr>
+        <tr><td class="pin">A5</td><td>SCL</td></tr>
+        <tr><td class="pin">5V / GND</td><td>VCC / GND</td></tr>
+        <tr class="grp"><td colspan="2">Arduino Mega</td></tr>
+        <tr><td class="pin">TX / RX</td><td>Mega pins 10 / 11</td></tr>
+        <tr><td class="pin">GND</td><td>Common ground</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="label mono">05 — FILES</div>
+    <h2>Code &amp; CAD files</h2>
+    <h3 class="sub">Arduino code</h3>
+    <div class="files">
+      <a class="file" href="https://github.com/HumamLuaibi/HumamLuaibi.github.io/blob/main/robot/code/robot_mega.ino" target="_blank"><span class="ext">.ino</span><div><b>robot_mega.ino</b><small>Motors, joystick &amp; ultrasonic sensors</small></div></a>
+      <a class="file" href="https://github.com/HumamLuaibi/HumamLuaibi.github.io/blob/main/robot/code/robot_uno.ino" target="_blank"><span class="ext">.ino</span><div><b>robot_uno.ino</b><small>LCD distance display</small></div></a>
+    </div>
+    <h3 class="sub">SOLIDWORKS parts</h3>
+    <div class="files">
+      <a class="file" href="cad/base.SLDPRT" download><span class="ext">SLDPRT</span><div><b>base</b><small>Chassis base</small></div></a>
+      <a class="file" href="cad/front1.SLDPRT" download><span class="ext">SLDPRT</span><div><b>front1</b><small>Front plate (engraved)</small></div></a>
+      <a class="file" href="cad/front2.SLDPRT" download><span class="ext">SLDPRT</span><div><b>front2</b><small>Back plate</small></div></a>
+      <a class="file" href="cad/right4.SLDPRT" download><span class="ext">SLDPRT</span><div><b>right4</b><small>Side plate</small></div></a>
+      <a class="file" href="cad/top4.SLDPRT" download><span class="ext">SLDPRT</span><div><b>top4</b><small>Top cover / camera mount</small></div></a>
+      <a class="file" href="cad/wheel-plate.SLDPRT" download><span class="ext">SLDPRT</span><div><b>wheel-plate</b><small>Mecanum wheel side plate</small></div></a>
+      <a class="file" href="cad/roller.SLDPRT" download><span class="ext">SLDPRT</span><div><b>roller</b><small>Mecanum wheel roller</small></div></a>
+      <a class="file" href="cad/roller-bracket.SLDPRT" download><span class="ext">SLDPRT</span><div><b>roller-bracket</b><small>Roller bracket</small></div></a>
+      <a class="file" href="cad/hub-shaft.SLDPRT" download><span class="ext">SLDPRT</span><div><b>hub-shaft</b><small>Wheel hub</small></div></a>
+      <a class="file" href="cad/bolt.SLDPRT" download><span class="ext">SLDPRT</span><div><b>bolt</b><small>Roller axle bolt</small></div></a>
+    </div>
+  </section>
+
+</main>
+
+<footer>© <span id="y"></span> Humam Younus Luaibi · <a href="../" style="color:var(--accent)">Back to portfolio</a></footer>
+
+<div class="lightbox" id="lb"><img alt=""></div>
+<script>
+  document.getElementById('y').textContent=new Date().getFullYear();
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+  document.querySelectorAll('figure img').forEach(i=>i.addEventListener('click',()=>{lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('open')}));
+  lb.addEventListener('click',()=>lb.classList.remove('open'));
+  addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+</script>
+</body>
+</html>
